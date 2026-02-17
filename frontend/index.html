@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>股票趋势分析</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <h1>股票趋势分析</h1>
+      <p class="subtitle">输入股票代码，从新浪获取实时与历史数据并展示趋势</p>
+    </header>
+
+    <section class="search">
+      <input type="text" id="stockCode" placeholder="输入股票代码，如 600519、000001" maxlength="12" />
+      <button type="button" id="queryBtn">查询</button>
+    </section>
+
+    <div id="error" class="error" role="alert" hidden></div>
+    <div id="loading" class="loading" hidden>正在加载…</div>
+
+    <main id="main" class="main" hidden>
+      <section class="realtime card">
+        <h2 id="realtimeTitle">实时行情</h2>
+        <div id="realtimeContent" class="realtime-grid"></div>
+      </section>
+
+      <section class="trend card">
+        <h2>趋势分析</h2>
+        <div id="trendContent" class="trend-text"></div>
+      </section>
+
+      <section class="chart card">
+        <h2>日 K 线</h2>
+        <div id="chart" class="chart-container"></div>
+      </section>
+
+      <section class="news card">
+        <h2>相关新闻（新浪财经、巨潮资讯网）</h2>
+        <div id="newsLoading" class="news-loading" hidden>正在加载新闻…</div>
+        <textarea id="newsContent" class="news-textarea" readonly placeholder="查询股票后将显示该公司及行业相关重要新闻与公告"></textarea>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
