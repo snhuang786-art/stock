@@ -10,7 +10,10 @@ _parent = _root.parent
 if str(_parent) not in sys.path:
     sys.path.insert(0, str(_parent))
 
-from stock_trend.analysis import add_technical_indicators, analyze_trend, TrendResult
+try:
+    from stock_trend.analysis import add_technical_indicators, analyze_trend, TrendResult
+except ImportError:
+    from analysis import add_technical_indicators, analyze_trend, TrendResult
 
 
 def analyze_to_dict(df: pd.DataFrame, window: int = 30) -> Optional[Dict[str, Any]]:

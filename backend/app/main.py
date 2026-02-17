@@ -8,6 +8,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pathlib import Path
 import sys
+import requests
 
 # 项目根 = stock_trend 目录，用于静态文件
 _backend_dir = Path(__file__).resolve().parent  # backend/app
@@ -127,6 +128,47 @@ async def get_stock(
 
 
 def _serialize_realtime(r: dict) -> dict:
+    """将新浪实时字段转为前端友好键名并保证JSON兼容"""
+    def f(key: str, default=None):
+        v = r.get(key, default)
+        if v is None or v == "":
+            return default
+        try:
+            return float(v)
+        except (TypeError, ValueError):
+            return v
+
+    return {
+        "name": r.get("股票名称", ""),
+        "current": f("当前价格"),
+        "open": f("今日开盘价"),
+        "preClose": f("昨日收盘"),
+        "high": f("今日最高价"),
+        "low": f("今日最低价"),
+        "volume": r.get("成交的股票数"),
+        "amount": r.get("成交金额"),
+        "date": r.get("日期", ""),
+        "time": r.get("时间", ""),
+    }
+
+# 新增接口：从巨潮资讯获取公告摘要和结构化列表
+@app.get("/api/stock/cninfo")
+async def get_cninfo(code: str = Query(..., description="股票代码，例如 600519")):
+    code = code.strip()
+    if not code:
+        raise HTTPException(status_code=400, detail="股票代码不能为空")
+    normalized = normalize_stock_code(code)
+    from backend.app.services.cninfo_service import fetch_cninfo_summary_and_announcements
+    try:
+        data = fetch_cninfo_summary_and_announcements(code)
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"获取巨潮信息失败: {e}")
+    return {
+        "code": normalized,
+        "announcements_summary": data.get('summary', ''),
+        "announcements": data.get('announcements', [])
+    }
+
     """将新浪实时字段转为前端友好键名并保证可 JSON。"""
     def f(key: str, default=None):
         v = r.get(key, default)
@@ -148,4 +190,35 @@ def _serialize_realtime(r: dict) -> dict:
         "amount": r.get("成交金额"),
         "date": r.get("日期", ""),
         "time": r.get("时间", ""),
+    }
+
+@app.get("/api/stock/cninfo_extended")
+async def get_cninfo_extended(
+    code: str = Query(..., description="股票代码，例如 600519")
+):
+    code = code.strip()
+    if not code:
+        raise HTTPException(status_code=400, detail="股票代码不能为空")
+    normalized = normalize_stock_code(code)
+
+    from backend.app.services.cninfo_service import (
+        fetch_cninfo_summary_and_announcements,
+    )
+    from backend.app.services.cninfo_full_search_service import (
+        fetch_fulltext_search_info,
+    )
+
+    try:
+        cninfo_data = fetch_cninfo_summary_and_announcements(code)
+        fulltext_data = fetch_fulltext_search_info(code)
+    except Exception as e:
+        raise HTTPException(
+            status_code=502, detail=f"获取巨潮信息失败: {e}"
+        )
+
+    return {
+        "code": normalized,
+        "announcements_summary": cninfo_data.get("summary", ""),
+        "announcements": cninfo_data.get("announcements", []),
+        "fulltext": fulltext_data,   # 包含 summary、upcoming_trades、market_info、large_trades、financial_status
     }

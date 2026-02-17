@@ -11,7 +11,10 @@ _parent = _root.parent
 if str(_parent) not in sys.path:
     sys.path.insert(0, str(_parent))
 
-from stock_trend.stock_data_api import StockDataAPI
+try:
+    from stock_trend.stock_data_api import StockDataAPI
+except ImportError:
+    from stock_data_api import StockDataAPI
 
 
 def normalize_stock_code(code: str) -> str:
