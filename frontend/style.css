@@ -22,6 +22,351 @@ body {
   line-height: 1.5;
 }
 
+/* 左右布局：左侧功能菜单，右侧功能页面 */
+.app-layout {
+  display: flex;
+  flex-direction: row;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.sidebar {
+  flex-shrink: 0;
+  width: 220px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 1.5rem 0;
+}
+
+.sidebar-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin: 0 1rem 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sidebar-nav .nav-item {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  font-size: 1rem;
+  text-align: left;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.sidebar-nav .nav-item:hover {
+  background: rgba(88, 166, 255, 0.08);
+}
+
+.sidebar-nav .nav-item.active {
+  background: rgba(88, 166, 255, 0.12);
+  border-left-color: var(--accent);
+  color: var(--accent);
+}
+
+.content-area {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: 2rem 2rem;
+  background: var(--bg);
+}
+
+/* 右侧页面内容区域，大屏下限制宽度便于阅读 */
+.content-area .page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.page-header .subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* 关注股票页面 */
+.watchlist-form .form-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+#watchlistCode {
+  flex: 1;
+  max-width: 280px;
+  padding: 0.65rem 1rem;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+#watchlistCode:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+#watchlistAddBtn {
+  padding: 0.65rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#watchlistAddBtn:hover {
+  filter: brightness(1.1);
+}
+
+.watchlist-error {
+  font-size: 0.9rem;
+  color: var(--red);
+  margin-top: 0.5rem;
+}
+
+.watchlist-list {
+  margin-top: 1.5rem;
+}
+
+.watchlist-list h2 {
+  margin-bottom: 1rem;
+}
+
+.watchlist-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.watchlist-items li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.watchlist-items li .watchlist-item-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.watchlist-items li .code {
+  font-weight: 600;
+  color: var(--text-muted);
+  font-size: 0.9em;
+}
+
+.watchlist-items li .remove-btn {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.watchlist-items li .remove-btn:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.watchlist-items li .news-btn {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8rem;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.watchlist-items li .news-btn:hover {
+  color: var(--text);
+  background: rgba(88, 166, 255, 0.15);
+}
+
+.watchlist-empty {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* 关注股票 - 公司/行业资讯 */
+.watchlist-news-section-hidden { display: none !important; }
+.watchlist-news {
+  margin-top: 1.5rem;
+}
+
+.watchlist-news h2 {
+  margin-bottom: 0.75rem;
+}
+
+.watchlist-news-hint {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0 0 0.5rem;
+}
+
+.watchlist-news-loading {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0.5rem 0;
+}
+
+.watchlist-news-result {
+  margin-top: 0.5rem;
+}
+
+.watchlist-news-summary {
+  font-size: 0.9rem;
+  margin: 0 0 0.75rem;
+  color: var(--text);
+}
+
+.watchlist-news-ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.watchlist-news-li {
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.watchlist-news-li:last-child {
+  border-bottom: none;
+}
+
+.watchlist-news-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-right: 0.5rem;
+}
+
+.watchlist-news-text .watchlist-news-text-line {
+  font-size: 0.85rem;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.watchlist-news-a {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.watchlist-news-a:hover {
+  text-decoration: underline;
+}
+
+.watchlist-news-empty,
+.watchlist-news-error {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0.5rem 0;
+}
+
+.watchlist-news-error {
+  color: var(--red);
+}
+
+/* 关注股票 - AI分析汇总 */
+.watchlist-ai-summary {
+  margin-top: 1.5rem;
+}
+
+.watchlist-ai-summary h2 {
+  margin-bottom: 0.75rem;
+}
+
+.watchlist-ai-summary-hint {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0 0 0.5rem;
+}
+
+.watchlist-ai-summary-result {
+  margin-top: 0.5rem;
+}
+
+.watchlist-ai-summary-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 0 0 10px;
+  max-height: 420px;
+  overflow-y: auto;
+  color: var(--text);
+}
+
+.watchlist-ai-summary-actions {
+  margin-top: 0.5rem;
+}
+
+.watchlist-ai-copy-btn {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.9rem;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.watchlist-ai-copy-btn:hover {
+  background: rgba(88, 166, 255, 0.15);
+}
+
 .wrap {
   max-width: 960px;
   margin: 0 auto;
@@ -186,3 +531,127 @@ body {
 .news-textarea::placeholder {
   color: var(--text-muted);
 }
+
+.cninfo-content {
+  max-height: 400px;
+  min-height: 80px;
+  overflow: auto;
+  background: var(--bg);
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.cninfo-container { color: var(--text); }
+.cninfo-source { color: var(--text-muted); font-size: 12px; margin: 0 0 8px; }
+.cninfo-link { margin: 0 0 12px; }
+.cninfo-link a { color: var(--accent); text-decoration: none; }
+.cninfo-link a:hover { text-decoration: underline; }
+.cninfo-summary h4, .cninfo-announcements h4, .cninfo-section h4 { font-size: 0.95rem; margin: 0 0 8px; color: var(--text); }
+.cninfo-pre { white-space: pre-wrap; background: var(--surface); padding: 8px 10px; border-radius: 6px; font-size: 0.9rem; margin: 0; color: var(--text); border: 1px solid var(--border); }
+.cninfo-ul { list-style: none; padding: 0; margin: 0; }
+.cninfo-li { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.cninfo-date { font-size: 12px; color: var(--text-muted); margin-right: 8px; }
+.cninfo-a { color: var(--accent); text-decoration: none; }
+.cninfo-a:hover { text-decoration: underline; }
+.cninfo-empty, .cninfo-err { color: var(--text-muted); margin: 0 0 8px; font-size: 0.9rem; }
+.cninfo-err { color: var(--red); }
+
+.cninfo-financial { margin-bottom: 1rem; }
+.cninfo-financial h4 { font-size: 0.95rem; margin: 0 0 8px; color: var(--text); }
+.cninfo-financial-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px 16px; background: var(--surface); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); }
+.cninfo-financial-item { display: flex; flex-direction: column; gap: 2px; }
+.cninfo-financial-label { font-size: 0.8rem; color: var(--text-muted); }
+.cninfo-financial-value { font-weight: 600; font-size: 0.95rem; color: var(--text); }
+
+.cninfo-financial-statements { margin-bottom: 1rem; }
+.cninfo-financial-statements h4 { font-size: 0.95rem; margin: 0 0 8px; color: var(--text); }
+
+.cninfo-block-trades { margin-bottom: 1rem; }
+.cninfo-block-trades h4 { font-size: 0.95rem; margin: 0 0 8px; color: var(--text); }
+.cninfo-bt-table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
+.cninfo-bt-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.cninfo-bt-table th, .cninfo-bt-table td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--border); color: var(--text); }
+.cninfo-bt-table th { font-weight: 600; color: var(--text-muted); }
+.cninfo-bt-table tr:last-child td { border-bottom: none; }
+
+.cninfo-extra-links { margin-bottom: 1rem; }
+.cninfo-extra-links h4 { font-size: 0.95rem; margin: 0 0 8px; color: var(--text); }
+.cninfo-extra-desc { font-size: 0.9rem; color: var(--text-muted); margin: 0 0 8px; line-height: 1.5; }
+
+/* 新浪信息 */
+.sina-info-content { color: var(--text); }
+.sina-info-container { color: var(--text); }
+.sina-info-link { margin: 0 0 12px; }
+.sina-info-link a { color: var(--accent); text-decoration: none; }
+.sina-info-link a:hover { text-decoration: underline; }
+.sina-info-news h4, .sina-info-fund h4, .sina-info-financial h4 { font-size: 0.95rem; margin: 0 0 8px; color: var(--text); }
+.sina-info-ul { list-style: none; padding: 0; margin: 0; }
+.sina-info-li { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.sina-info-date { font-size: 12px; color: var(--text-muted); margin-right: 8px; }
+.sina-info-a { color: var(--accent); text-decoration: none; }
+.sina-info-a:hover { text-decoration: underline; }
+.sina-info-empty, .sina-info-err { color: var(--text-muted); margin: 0 0 8px; font-size: 0.9rem; }
+.sina-info-err { color: var(--red); }
+.sina-info-fund { margin-bottom: 1rem; }
+.sina-info-note { font-size: 0.9rem; color: var(--text-muted); margin: 0 0 8px; line-height: 1.5; }
+.sina-info-financial { margin-bottom: 1rem; }
+.sina-info-table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
+.sina-info-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.sina-info-table th, .sina-info-table td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--border); color: var(--text); }
+.sina-info-table th { font-weight: 600; color: var(--text-muted); }
+.sina-info-table tr:last-child td { border-bottom: none; }
+.sina-info-name { font-size: 0.85rem; color: var(--text-muted); }
+
+/* 资金流向详情：主力罗盘/走势对照/流入趋势/阶段主力 */
+.sina-info-moneyflow-sections { margin-bottom: 1rem; }
+.sina-info-moneyflow-sections h4 { font-size: 0.95rem; margin: 0 0 8px; color: var(--text); }
+.sina-info-sections-ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.sina-info-section-li { padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.sina-info-section-title { font-weight: 600; font-size: 0.95rem; color: var(--text); display: block; margin-bottom: 4px; }
+.sina-info-section-desc { font-size: 0.85rem; color: var(--text-muted); margin: 0 0 8px; line-height: 1.45; }
+.sina-info-section-li .sina-info-a { font-size: 0.85rem; }
+
+/* 行业资金流 */
+.industry-fund-flow-content { color: var(--text); }
+.industry-fund-flow-container { color: var(--text); }
+.industry-fund-flow-source { font-size: 12px; color: var(--text-muted); margin: 0 0 12px; }
+.industry-fund-flow-source a { color: var(--accent); text-decoration: none; }
+.industry-fund-flow-source a:hover { text-decoration: underline; }
+.industry-fund-flow-tables { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.25rem; }
+.industry-fund-flow-block { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+.industry-fund-flow-block h4 { font-size: 0.95rem; margin: 0 0 10px; color: var(--text); }
+.industry-fund-flow-table-wrap { overflow-x: auto; }
+.industry-fund-flow-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.industry-fund-flow-table th, .industry-fund-flow-table td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--border); color: var(--text); }
+.industry-fund-flow-table th { font-weight: 600; color: var(--text-muted); }
+.industry-fund-flow-table tr:last-child td { border-bottom: none; }
+.industry-fund-flow-table .industry-name { font-weight: 500; color: var(--text); }
+.industry-fund-flow-err { color: var(--red); margin: 0 0 8px; font-size: 0.9rem; }
+
+/* 欧美行情 */
+.global-market-content { color: var(--text); }
+.global-market-container { color: var(--text); }
+.global-market-source { font-size: 12px; color: var(--text-muted); margin: 0 0 12px; }
+.global-market-tables { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.25rem; }
+.global-market-block { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+.global-market-block h4 { font-size: 0.95rem; margin: 0 0 10px; color: var(--text); }
+.global-market-table-wrap { overflow-x: auto; }
+.global-market-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.global-market-table th, .global-market-table td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--border); color: var(--text); }
+.global-market-table th { font-weight: 600; color: var(--text-muted); }
+.global-market-table tr:last-child td { border-bottom: none; }
+.global-market-table .global-market-name { font-weight: 500; color: var(--text); }
+.global-market-up { color: var(--green); }
+.global-market-down { color: var(--red); }
+.global-market-err { color: var(--red); margin: 0 0 8px; font-size: 0.9rem; }
+.global-market-5d { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.global-market-5d h4 { font-size: 0.95rem; margin: 0 0 10px; color: var(--text); }
+.global-market-5d-day { margin-bottom: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+.global-market-5d-date { font-weight: 600; color: var(--accent); margin-right: 12px; font-size: 0.9rem; }
+.global-market-5d-list { list-style: none; padding: 0; margin: 8px 0 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 6px 16px; }
+.global-market-5d-list li { display: flex; justify-content: space-between; gap: 8px; font-size: 0.85rem; color: var(--text); }
+.global-market-5d-name { color: var(--text-muted); }
+.global-market-5d-close { font-weight: 500; color: var(--text); }
+.global-market-5d-hint { font-size: 0.8rem; color: var(--text-muted); margin: 0 0 8px; }
+.global-market-5d-empty { font-size: 0.9rem; color: var(--text-muted); margin: 1rem 0 0; }
